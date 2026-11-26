@@ -43,7 +43,7 @@ inputs:
     description: 'Where the version sits in its life: pre-alpha, alpha, beta, release, or end-of-life. Environment variable: ARTEFACTFLOW_LIFECYCLE.'
     required: false
   build-state:
-    description: 'Outcome of the build: pending, building, success, failed, or cancelled. Environment variable: ARTEFACTFLOW_BUILD_STATE.'
+    description: 'Outcome of the build: pending, building, success, failed, or cancelled. Defaults to success, since the action runs after the build it records. Environment variable: ARTEFACTFLOW_BUILD_STATE.'
     required: false
   is-default:
     description: "Mark this version as the artefact's default, the one shown and resolved first. Defaults to true. Environment variable: ARTEFACTFLOW_IS_DEFAULT."
@@ -125,4 +125,4 @@ runs:
   # One exact, immutable image version, published by the release workflow and bumped as part of cutting each release.
   #
   # Exact, not a floating `:1`. A consumer who pins `uses: ...@v1.2.0` or a commit SHA expects to keep running that code; a floating tag would silently hand them a newer image and make pinning meaningless. The release workflow refuses to publish if this reference and the release tag disagree.
-  image: 'docker://ghcr.io/artefactflow/publish-version-action:1.1.4'
+  image: 'docker://ghcr.io/artefactflow/publish-version-action:1.2.0'
